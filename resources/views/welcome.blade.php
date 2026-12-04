@@ -66,7 +66,7 @@
                             <p class="text-muted">
                                 {{ \Illuminate\Support\Str::limit($destination->description, 100) }}
                             </p>
-
+ 
                             <p class="fw-bold text-success mb-0">
                                 Tiket:
                                 Rp{{ number_format($destination->ticket_price, 0, ',', '.') }}
@@ -132,9 +132,13 @@
                                 Rp{{ number_format($package->price, 0, ',', '.') }}
                             </h5>
 
+                            <a href="{{ route('packages.show', $package->slug) }}"
+                            class="btn btn-outline-success w-100 mt-2">
+                                Lihat Detail
+                            </a>
+
                             <a href="{{ route('login.wisatawan') }}"
-                               class="btn btn-success w-100 mt-2">
-                                <i class="fas fa-sign-in-alt me-2"></i>
+                            class="btn btn-success w-100 mt-2">
                                 Login untuk Memesan
                             </a>
                         </div>

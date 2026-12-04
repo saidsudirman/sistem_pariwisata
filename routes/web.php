@@ -5,10 +5,15 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PackageController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-// Halaman login dan registrasi
-// Destinasi Wisata Publik
+
+Route::get('/paket-wisata', [PackageController::class, 'index'])
+    ->name('packages.index');
+
+Route::get('/paket-wisata/{slug}', [PackageController::class, 'show'])
+    ->name('packages.show');
 Route::get('/destinasi', [DestinationController::class, 'index'])
     ->name('destinations.index');
 
