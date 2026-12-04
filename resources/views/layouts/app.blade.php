@@ -78,9 +78,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/">Beranda</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#destinasi">Destinasi</a>
-                    </li>
+                    <a class="nav-link" href="{{ route('destinations.index') }}">
+                        Destinasi
+                    </a>
                     <li class="nav-item">
                         <a class="nav-link" href="#paket">Paket Wisata</a>
                     </li>

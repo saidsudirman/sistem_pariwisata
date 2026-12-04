@@ -3,13 +3,18 @@
 use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DestinationController;
+use App\Http\Controllers\HomeController;
 
-// Halaman utama
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
-
+Route::get('/', [HomeController::class, 'index'])->name('home');
 // Halaman login dan registrasi
+// Destinasi Wisata Publik
+Route::get('/destinasi', [DestinationController::class, 'index'])
+    ->name('destinations.index');
+
+Route::get('/destinasi/{slug}', [DestinationController::class, 'show'])
+    ->name('destinations.show');
+
 Route::middleware('guest')->group(function () {
 
     Route::get('/login/admin', [AuthController::class, 'adminLogin'])
@@ -40,10 +45,6 @@ Route::middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
-
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
 
     });
 
