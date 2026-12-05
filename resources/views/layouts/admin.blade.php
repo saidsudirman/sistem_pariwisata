@@ -110,7 +110,7 @@
             Paket Wisata
         </a>
 
-        <a href="#">
+        <a href="{{ route('admin.bookings.index') }}">
             <i class="fa-solid fa-calendar-check me-2"></i>
             Pemesanan
         </a>

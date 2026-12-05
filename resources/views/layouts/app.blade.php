@@ -91,9 +91,9 @@
                             </a>
                         @endif
                     @endauth
-                    <li class="nav-item">
-                        <a class="nav-link" href="#tentang">Tentang</a>
-                    </li>
+                    <a class="nav-link" href="{{ route('wisatawan.about') }}">
+                        Tentang
+                    </a>
                     <li class="nav-item">
                         @auth
                             <div class="d-flex align-items-center gap-2">

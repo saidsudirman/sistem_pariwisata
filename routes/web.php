@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PackageController;
+use App\Http\Controllers\Wisatawan\AboutController;
 use App\Http\Controllers\Wisatawan\BookingHistoryController;
 use App\Http\Controllers\Wisatawan\DashboardController as WisatawanDashboardController;
 
@@ -72,7 +74,19 @@ Route::middleware(['auth', 'role:admin'])
     ->except(['show'])
     ->parameters(['paket-wisata' => 'package'])
     ->names('packages');
+    Route::resource('pemesanan', AdminBookingController::class)
+    ->only(['index', 'show'])
+    ->parameters(['pemesanan' => 'booking'])
+    ->names('bookings');
 
+Route::patch('pemesanan/{booking}/terima', [AdminBookingController::class, 'accept'])
+    ->name('bookings.accept');
+
+Route::patch('pemesanan/{booking}/tolak', [AdminBookingController::class, 'reject'])
+    ->name('bookings.reject');
+
+Route::patch('pemesanan/{booking}/selesai', [AdminBookingController::class, 'complete'])
+    ->name('bookings.complete');
     });
 
 // Khusus Wisatawan
@@ -80,6 +94,7 @@ Route::middleware(['auth', 'role:wisatawan'])
     ->prefix('wisatawan')
     ->name('wisatawan.')
     ->group(function () {
+        
 
     Route::post('/riwayat-pemesanan/{id}/batalkan', [BookingHistoryController::class, 'cancel'])
     ->name('bookings.cancel');
@@ -101,5 +116,8 @@ Route::post('/pemesanan/{slug}', [BookingController::class, 'store'])
 
 Route::get('/dashboard', [WisatawanDashboardController::class, 'index'])
     ->name('dashboard');
+
+    Route::get('/tentang', [AboutController::class, 'index'])
+    ->name('about');
 
     });
