@@ -100,12 +100,12 @@
             Kategori Wisata
         </a>
 
-        <a href="#">
+        <a href="{{ route('admin.destinations.index') }}">
             <i class="fa-solid fa-map-location-dot me-2"></i>
             Destinasi Wisata
         </a>
 
-        <a href="#">
+        <a href="{{ route('admin.packages.index') }}">
             <i class="fa-solid fa-suitcase-rolling me-2"></i>
             Paket Wisata
         </a>

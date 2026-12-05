@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
+use App\Http\Controllers\Admin\PackageController as AdminPackageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
@@ -54,10 +56,22 @@ Route::middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
+
     Route::resource('kategori', CategoryController::class)
     ->except(['show'])
+
     ->parameters(['kategori' => 'category'])
     ->names('categories');
+
+    Route::resource('destinasi', AdminDestinationController::class)
+    ->except(['show'])
+    ->parameters(['destinasi' => 'destination'])
+    ->names('destinations');
+
+    Route::resource('paket-wisata', AdminPackageController::class)
+    ->except(['show'])
+    ->parameters(['paket-wisata' => 'package'])
+    ->names('packages');
 
     });
 
