@@ -84,13 +84,36 @@
                     <a class="nav-link" href="{{ route('packages.index') }}">
                         Paket Wisata
                     </a>
+                    @auth
+                        @if(auth()->user()->role === 'wisatawan')
+                            <a class="nav-link" href="{{ route('wisatawan.bookings.index') }}">
+                                Riwayat Pemesanan
+                            </a>
+                        @endif
+                    @endauth
                     <li class="nav-item">
                         <a class="nav-link" href="#tentang">Tentang</a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('login.wisatawan') }}" class="btn btn-primary-custom">
-                            Masuk
-                        </a>
+                        @auth
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="text-dark">
+                                    Halo, {{ auth()->user()->name }}
+                                </span>
+
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+
+                                    <button type="submit" class="btn btn-danger">
+                                        Keluar
+                                    </button>
+                                </form>
+                            </div>
+                        @else
+                            <a href="{{ route('login.wisatawan') }}" class="btn btn-success">
+                                Masuk
+                            </a>
+                        @endauth
                     </li>
                 </ul>
             </div>

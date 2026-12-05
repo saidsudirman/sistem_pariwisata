@@ -3,9 +3,12 @@
 use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PackageController;
+use App\Http\Controllers\Wisatawan\BookingHistoryController;
+use App\Http\Controllers\Wisatawan\DashboardController as WisatawanDashboardController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -59,11 +62,25 @@ Route::middleware(['auth', 'role:wisatawan'])
     ->name('wisatawan.')
     ->group(function () {
 
+    Route::post('/riwayat-pemesanan/{id}/batalkan', [BookingHistoryController::class, 'cancel'])
+    ->name('bookings.cancel');
+
+    Route::get('/riwayat-pemesanan', [BookingHistoryController::class, 'index'])
+    ->name('bookings.index');
+
+Route::get('/riwayat-pemesanan/{id}', [BookingHistoryController::class, 'show'])
+    ->name('bookings.show');
+
+    Route::get('/pemesanan/{slug}', [BookingController::class, 'create'])
+    ->name('bookings.create');
+
+Route::post('/pemesanan/{slug}', [BookingController::class, 'store'])
+    ->name('bookings.store');
+
     Route::get('/login/wisatawan', [AuthController::class, 'wisatawanLogin'])
     ->name('login.wisatawan');
 
-        Route::get('/dashboard', function () {
-            return view('wisatawan.dashboard');
-        })->name('dashboard');
+Route::get('/dashboard', [WisatawanDashboardController::class, 'index'])
+    ->name('dashboard');
 
     });
