@@ -95,7 +95,7 @@
             Dashboard
         </a>
 
-        <a href="#">
+        <a href="{{ route('admin.categories.index') }}">
             <i class="fa-solid fa-layer-group me-2"></i>
             Kategori Wisata
         </a>
