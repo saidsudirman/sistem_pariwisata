@@ -11,7 +11,10 @@ class DestinationController extends Controller
      */
     public function index()
     {
-        $destinations = Destination::with('category')
+        $destinations = Destination::with([
+            'category',
+            'images',
+        ])
             ->where('status', 'aktif')
             ->latest()
             ->paginate(9);
@@ -28,11 +31,14 @@ class DestinationController extends Controller
             'category',
             'images',
         ])
-        ->where('slug', $slug)
-        ->where('status', 'aktif')
-        ->firstOrFail();
+            ->where('slug', $slug)
+            ->where('status', 'aktif')
+            ->firstOrFail();
 
-        $relatedDestinations = Destination::with('category')
+        $relatedDestinations = Destination::with([
+            'category',
+            'images',
+        ])
             ->where('category_id', $destination->category_id)
             ->where('status', 'aktif')
             ->where('id', '!=', $destination->id)

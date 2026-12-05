@@ -28,6 +28,9 @@ Route::get('/destinasi', [DestinationController::class, 'index'])
 Route::get('/destinasi/{slug}', [DestinationController::class, 'show'])
     ->name('destinations.show');
 
+        Route::get('/tentang', [AboutController::class, 'index'])
+    ->name('about');
+
 Route::middleware('guest')->group(function () {
 
     Route::get('/login/admin', [AuthController::class, 'adminLogin'])
@@ -117,7 +120,5 @@ Route::post('/pemesanan/{slug}', [BookingController::class, 'store'])
 Route::get('/dashboard', [WisatawanDashboardController::class, 'index'])
     ->name('dashboard');
 
-    Route::get('/tentang', [AboutController::class, 'index'])
-    ->name('about');
 
     });
