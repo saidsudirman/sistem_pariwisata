@@ -262,20 +262,19 @@
             </div>
 
             <div class="card-body p-4">
+@php
+    $itineraries = old('itineraries', [
+        [
+            'day' => 1,
+            'activity' => '',
+            'description' => '',
+            'time' => ''
+        ]
+    ]);
+@endphp
 
-                <div id="itinerary-container">
-
-                    @php
-                        $itineraries = old('itineraries', [
-                            [
-                                'day' => 1,
-                                'activity' => '',
-                                'description' => '',
-                                'time' => ''
-                            ]
-                        ]);
-                    @endphp
-
+<div id="itinerary-container"
+     data-next-index="{{ count($itineraries) }}">
                     @foreach($itineraries as $index => $item)
                         <div class="itinerary-item border rounded p-3 mb-3">
 
@@ -405,12 +404,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Tambah itinerary
-    let itineraryIndex = {{ count($itineraries) }};
+  const itineraryContainer = document.getElementById('itinerary-container');
+
+let itineraryIndex = Number(itineraryContainer.dataset.nextIndex);
 
     document.getElementById('add-itinerary').addEventListener('click', function () {
 
-        const container = document.getElementById('itinerary-container');
+        const container = itineraryContainer;
         const day = container.querySelectorAll('.itinerary-item').length + 1;
 
         const html = `

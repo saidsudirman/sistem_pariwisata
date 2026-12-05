@@ -233,7 +233,8 @@
                 <h6 class="fw-bold mb-0">Itinerary / Jadwal Perjalanan</h6>
             </div>
             <div class="card-body">
-                <div id="itinerary-container">
+                <div id="itinerary-container"
+                    data-next-index="{{ count($itineraries) }}">
                     @php
                         $itineraries = old('itineraries', $package->itineraries->toArray());
                     @endphp
@@ -338,10 +339,12 @@ document.addEventListener('DOMContentLoaded', function () {
                  'requirements[]', 'Masukkan persyaratan');
     });
 
-    let itineraryIndex = {{ count($itineraries) }};
+const itineraryContainer = document.getElementById('itinerary-container');
+
+let itineraryIndex = Number(itineraryContainer.dataset.nextIndex);
 
     document.getElementById('add-itinerary').addEventListener('click', function () {
-        const container = document.getElementById('itinerary-container');
+        const container = itineraryContainer;
 
         const wrapper = document.createElement('div');
         wrapper.className = 'border rounded p-3 mb-3 itinerary-item';
